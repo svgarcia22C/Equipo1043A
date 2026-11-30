@@ -1,6 +1,0 @@
-﻿Hallazgo,Decisión,Objetivo
-Eventos muy raros (0.03 %–0.10 % según el periodo),PR-AUC y top-K contra líneas base,OE4
-Agrupamiento espaciotemporal (Knox),"Focos recientes a 2, 5 y 10 km y actividad municipal a 28 y 56 días","OE3, OE4"
-Menor altitud y tasas municipales muy distintas,Altitud y conteos municipales como predictores,OE4
-Fases del brote y fuente de detección cambiante,Validación temporal con purga; vigilar degradación,OE4
-Distancias empatadas por el redondeo,Desempate aleatorio en líneas base; coordenadas exactas como mejora,"OE2, OE4"

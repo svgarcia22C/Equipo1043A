@@ -1,5 +1,0 @@
-﻿Conjunto,Cortes,Semanas,Filas,Positivos,Prevalencia
-Entrenamiento (selección),05/01 – 29/06/2026,26,"1,606,919",492,0.031 %
-Validación,03/08 – 31/08/2026,5,"308,691",114,0.037 %
-Entrenamiento (modelo final),05/01 – 03/08/2026,31,"1,915,693",578,0.030 %
-Prueba,07/09 – 26/10/2026,8,"493,493",475,0.096 %

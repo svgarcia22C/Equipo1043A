@@ -1,8 +1,0 @@
-﻿Elemento,Definición
-Granularidad,Huerto × corte semanal (lunes)
-Llave,"(id_huerto, corte)"
-Cortes,"43, del 05/01/2026 al 26/10/2026"
-Población en riesgo,Huertos con coordenadas válidas sin registro previo (aproximación)
-Tamaño,"2,656,133 filas × 16 columnas (identificador, corte, 13 variables, etiqueta)"
-Variable objetivo,"y = 1 si FechaBarrenador ∈ (t, t + 30 días]"
-Regla anti-fuga,Las variables usan solo focos con fecha ≤ t; entrenamiento purgado
