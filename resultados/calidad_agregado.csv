@@ -1,0 +1,6 @@
+﻿Problema,Casos,Tratamiento
+Huerto repetido (el JOIN con Dim_Municipio duplica la fila),40 filas (20 huertos),Se conserva una fila por id_huerto
+Coordenadas nulas,23,Fuera del análisis espacial; se mantienen en los conteos
+"Coordenadas en 0,0",171,Igual que las nulas
+"Altitud fuera de 500–3,500 msnm o nula",168,Faltante; en el modelo se imputa con la mediana
+Barrenador = 0 con fecha (una con 01/01/1900),3,Posiblemente liberados; no son positivos y se reportan a la empresa
