@@ -1,6 +1,0 @@
-# Dependencias mencionadas en el informe de la Entrega 2; versiones pendientes de confirmar
-pandas
-numpy
-scipy
-matplotlib
-scikit-learn
