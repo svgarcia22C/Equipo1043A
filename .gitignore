@@ -1,1 +1,13 @@
 
+# Datos de la empresa: nunca se versionan
+data/*
+!data/README.md
+*.txt
+!requirements.txt
+*.csv
+*.xlsx
+*.pkl
+.env
+# Entornos y caché
+.venv/
+__pycache__/
