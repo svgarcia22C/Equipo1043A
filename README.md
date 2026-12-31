@@ -11,19 +11,19 @@ Integrantes: Gonzalo Cuarao Contreras, Omar Iván García Baeza, Sonia Verónica
 ## Objetivo y metodología
 CRISP-DM: caracterizar e integrar datos, explorar patrones espaciales y temporales, evaluar riesgo a 30 días y desarrollar un tablero Tableau. La predicción no modifica el estatus oficial ni certifica la ausencia de plaga.
 
-## Estado al 30/11/2026
-Entrega 2: EDA y modelo de datos. El informe de la Entrega 2 reporta 62,220 huertos únicos, 458 registros de barrenador (pendientes de conciliación oficial), 2,656,133 observaciones semanales y 1,154 etiquetas positivas. La PR-AUC de distancia es 0.0023; ningún modelo evaluado supera esa línea base a 30 días. Persiste una limitación en la independencia temporal de la selección de hiperparámetros.
+## Estado al 04/01/2027
+Entrega 3: modelado, evaluación y conclusiones. Con la partición temporal purgada (incluida la validación del 06/07 al 03/08/2026), ningún modelo supera a la distancia al foco más cercano: PR-AUC de 0.00248 (promedio de 30 desempates) frente a una meta de 0.00273. La prueba con datos sin señal da 1.02 veces el azar con purga y 18.7 con el traslape de la primera versión, lo que confirma que la evaluación actual no tiene fuga. Un modelo complementario con 1,870 supervisiones de Michoacán muestra que el hallazgo de señales depende sobre todo del supervisor (apartado 6.10). La regla operativa de zona crítica (500 m) se evalúa con una validación prospectiva cuya primera medición se hará a partir del 26/01/2027 (apartado 6.11).
 
-El repositorio contiene la consulta de extracción, los scripts base de análisis exploratorio y modelado, las figuras del informe y los resultados agregados. Los estadísticos de la Tabla 8 y los intervalos de confianza del apartado 6.8 se calcularon con un script complementario (estadisticos.py) que se incorporará; la validación integral de la reproducción se hará en la Entrega 3.
+Los scripts de `src/` se verificaron el 29/12/2026 desde una carpeta limpia: reproducen las cifras del informe de la Entrega 3.
 
 ## Organización
 - `entregas/`: documentos académicos de cada entrega.
 - `docs/`: diccionario de datos, ficha del dataset, modelo de datos, metodología y estado de la entrega.
 - `sql/`: consulta de extracción seudonimizada (hash SHA-256 con sal y coordenadas a 0.01°).
-- `src/`: `eda.py` (análisis exploratorio y prueba de Knox), `modelo.py` (tabla huerto × semana, líneas base, modelos, métricas y sensibilidad) y `graficas_ficha.py`.
+- `src/`: scripts de análisis y modelado; ver [src/README.md](src/README.md) para el orden de ejecución. `pipeline_v3.py` sustituye a `modelo.py`.
 - `data/`: solo instrucciones; el extracto real se mantiene fuera de Git.
-- `figuras/`: las 12 figuras del informe de la Entrega 2 (agregadas; el mapa usa coordenadas redondeadas).
-- `resultados/`: estadísticos y métricas del informe.
+- `figuras/`: figuras del informe (agregadas; el mapa usa coordenadas redondeadas).
+- `resultados/`: estadísticos y métricas del informe, y los resultados agregados de la Entrega 3 en JSON (`v3_resultados.json`, `sin_senal.json`, `modelo_b_resultados.json`).
 
 ## Reproducción
 ```bash
@@ -32,13 +32,16 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 1. Ejecutar `sql/extracto_seudonimizado.sql` en una copia analítica de SQL Server, con la sal asignada localmente, y guardar el resultado como `data/extracto.txt` (separado por tabuladores, sin encabezados, nulos como NULL).
-2. `python src/eda.py data/extracto.txt figuras` (genera las figuras del EDA y `huertos.pkl`).
-3. `python src/modelo.py huertos.pkl figuras` (genera métricas, sensibilidad y `figuras/modelo_resultados.json`).
+2. `python src/eda.py data/extracto.txt figuras` (figuras del EDA y `huertos.pkl`).
+3. `python src/estadisticos.py huertos.pkl resultados` (Tabla 8).
+4. `python src/pipeline_v3.py huertos.pkl resultados` (capítulo 6: partición purgada, modelos, intervalos y horizontes).
+5. `python src/prueba_sin_senal.py huertos.pkl resultados/v3_resultados.json 10 resultados/sin_senal.json` (prueba sin señal).
+6. `python src/modelo_supervision.py data resultados` (apartado 6.10; necesita los archivos locales de supervisiones y coordenadas).
 
-Los procesos aleatorios usan semilla 0. `modelo.py` conserva la partición usada en el informe; el ajuste de la validación (06/07–03/08) se aplicará en la Entrega 3.
+Los procesos aleatorios usan semillas fijas. Con las versiones de `requirements.txt`, el tiempo total es de unos 20 minutos.
 
 ## Confidencialidad
 El repositorio está destinado a la evaluación académica y al desarrollo colaborativo del proyecto. No contiene extractos de datos empresariales. El acceso y la publicación de los recursos se encuentran sujetos a las restricciones de confidencialidad de la organización colaboradora. No publicar datos reales, identificadores, coordenadas, credenciales, sal de hash ni archivos Tableau con datos incrustados. Revisar también figuras y documentos antes de compartirlos. La seudonimización no equivale a anonimización.
 
 ## Referencia
-Entrega2_Equipo1043A.docx, capítulos 3–6 y Anexo A. Véase [inventario](docs/estado_entrega2.md).
+Entrega3_Equipo1043A.docx, capítulos 3–8 y Anexo A. Véase [inventario de la Entrega 2](docs/estado_entrega2.md).
